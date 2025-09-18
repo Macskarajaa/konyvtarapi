@@ -16,7 +16,7 @@ let books = [
 ];
 
 
-
+//könyvek kiírása
 app.get("/books", (req, res)=>{
     if(books.length == 0){
         return res.status(200).json({msg:"Nincsenek könyvek"})
@@ -24,7 +24,7 @@ app.get("/books", (req, res)=>{
     res.status(200).json({books})
 })
 
-
+//könyv hozzáadása
 app.post("/books", (req, res)=>{
     const { id, title, author, available} = req.body
     const itemIndex = books.findIndex(obj => obj.id == id)
@@ -38,7 +38,7 @@ app.post("/books", (req, res)=>{
 
 })
 
-
+//könyv törlése
 app.delete("/books/:id", (req,res)=>{
     const { id } = req.params
     const itemIndex = books.findIndex(obj => obj.id == id)
@@ -51,6 +51,7 @@ app.delete("/books/:id", (req,res)=>{
     
 })
 
+//könyvek kölcsönzése
 app.patch("/books/borrow/:id", (req,res)=>{
     const {id} = req.params
     const itemIndex = books.findIndex(obj => obj.id == id)
@@ -63,7 +64,7 @@ app.patch("/books/borrow/:id", (req,res)=>{
     res.status(200).json({msg:"Kikölcsönözve:" + books[itemIndex].title})
     res.status(200).json({msg:available})
 })
-
+//könyvek visszaadása
 app.patch("/books/return/:id", (req,res)=>{
     const { id } = req.params
     const itemIndex = books.findIndex(obj => obj.id == id)
@@ -77,7 +78,7 @@ app.patch("/books/return/:id", (req,res)=>{
 
 })
 
-
+//elérhető könyvek kiírása
 app.get("/books/avaliable", (req, res)=>{
     const total = books.reduce((acc, obj)=> obj.available* + acc, 0)
 
